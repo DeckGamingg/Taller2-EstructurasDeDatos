@@ -1,5 +1,6 @@
 package uniandes.dpoo.estructuras.logica;
 
+import java.util.Arrays;
 import java.util.HashMap;
 
 /**
@@ -42,7 +43,9 @@ public class SandboxArreglos
      */
     public int[] getCopiaEnteros( )
     {
-        return null;
+        int[] copia = new int[ arregloEnteros.length ];
+        System.arraycopy( arregloEnteros, 0, copia, 0, arregloEnteros.length );
+        return copia;
     }
 
     /**
@@ -51,7 +54,9 @@ public class SandboxArreglos
      */
     public String[] getCopiaCadenas( )
     {
-        return null;
+        String[] copia = new String[ arregloCadenas.length ];
+        System.arraycopy( arregloCadenas, 0, copia, 0, arregloCadenas.length );
+        return copia;
     }
 
     /**
@@ -60,7 +65,7 @@ public class SandboxArreglos
      */
     public int getCantidadEnteros( )
     {
-        return -1;
+        return arregloEnteros.length;
     }
 
     /**
@@ -69,7 +74,7 @@ public class SandboxArreglos
      */
     public int getCantidadCadenas( )
     {
-        return -1;
+        return arregloCadenas.length;
     }
 
     /**
@@ -79,7 +84,10 @@ public class SandboxArreglos
      */
     public void agregarEntero( int entero )
     {
-
+        int[] nuevo = new int[ arregloEnteros.length + 1 ];
+        System.arraycopy( arregloEnteros, 0, nuevo, 0, arregloEnteros.length );
+        nuevo[ nuevo.length - 1 ] = entero;
+        arregloEnteros = nuevo;
     }
 
     /**
@@ -89,7 +97,10 @@ public class SandboxArreglos
      */
     public void agregarCadena( String cadena )
     {
-
+        String[] nuevo = new String[ arregloCadenas.length + 1 ];
+        System.arraycopy( arregloCadenas, 0, nuevo, 0, arregloCadenas.length );
+        nuevo[ nuevo.length - 1 ] = cadena;
+        arregloCadenas = nuevo;
     }
 
     /**
@@ -98,7 +109,26 @@ public class SandboxArreglos
      */
     public void eliminarEntero( int valor )
     {
+        if( arregloEnteros.length == 0 )
+            return;
 
+        int conteo = 0;
+        for( int v : arregloEnteros )
+        {
+            if( v == valor )
+                conteo++;
+        }
+        if( conteo == 0 )
+            return;
+
+        int[] nuevo = new int[ arregloEnteros.length - conteo ];
+        int idx = 0;
+        for( int v : arregloEnteros )
+        {
+            if( v != valor )
+                nuevo[ idx++ ] = v;
+        }
+        arregloEnteros = nuevo;
     }
 
     /**
@@ -107,7 +137,26 @@ public class SandboxArreglos
      */
     public void eliminarCadena( String cadena )
     {
+        if( arregloCadenas.length == 0 )
+            return;
 
+        int conteo = 0;
+        for( String c : arregloCadenas )
+        {
+            if( c.equals( cadena ) )
+                conteo++;
+        }
+        if( conteo == 0 )
+            return;
+
+        String[] nuevo = new String[ arregloCadenas.length - conteo ];
+        int idx = 0;
+        for( String c : arregloCadenas )
+        {
+            if( !c.equals( cadena ) )
+                nuevo[ idx++ ] = c;
+        }
+        arregloCadenas = nuevo;
     }
 
     /**
@@ -119,7 +168,21 @@ public class SandboxArreglos
      */
     public void insertarEntero( int entero, int posicion )
     {
+        int pos = posicion;
+        if( pos < 0 )
+            pos = 0;
+        if( pos > arregloEnteros.length )
+            pos = arregloEnteros.length;
 
+        int[] nuevo = new int[ arregloEnteros.length + 1 ];
+
+        if( pos > 0 )
+            System.arraycopy( arregloEnteros, 0, nuevo, 0, pos );
+        nuevo[ pos ] = entero;
+        if( pos < arregloEnteros.length )
+            System.arraycopy( arregloEnteros, pos, nuevo, pos + 1, arregloEnteros.length - pos );
+
+        arregloEnteros = nuevo;
     }
 
     /**
@@ -129,7 +192,15 @@ public class SandboxArreglos
      */
     public void eliminarEnteroPorPosicion( int posicion )
     {
+        if( posicion < 0 || posicion >= arregloEnteros.length )
+            return;
 
+        int[] nuevo = new int[ arregloEnteros.length - 1 ];
+        if( posicion > 0 )
+            System.arraycopy( arregloEnteros, 0, nuevo, 0, posicion );
+        if( posicion < arregloEnteros.length - 1 )
+            System.arraycopy( arregloEnteros, posicion + 1, nuevo, posicion, arregloEnteros.length - posicion - 1 );
+        arregloEnteros = nuevo;
     }
 
     /**
@@ -140,7 +211,12 @@ public class SandboxArreglos
      */
     public void reiniciarArregloEnteros( double[] valores )
     {
-
+        int[] nuevo = new int[ valores.length ];
+        for( int i = 0; i < valores.length; i++ )
+        {
+            nuevo[ i ] = ( int )valores[ i ];
+        }
+        arregloEnteros = nuevo;
     }
 
     /**
@@ -151,7 +227,12 @@ public class SandboxArreglos
      */
     public void reiniciarArregloCadenas( Object[] objetos )
     {
-
+        String[] nuevo = new String[ objetos.length ];
+        for( int i = 0; i < objetos.length; i++ )
+        {
+            nuevo[ i ] = objetos[ i ].toString( );
+        }
+        arregloCadenas = nuevo;
     }
 
     /**
@@ -161,7 +242,11 @@ public class SandboxArreglos
      */
     public void volverPositivos( )
     {
-
+        for( int i = 0; i < arregloEnteros.length; i++ )
+        {
+            if( arregloEnteros[ i ] < 0 )
+                arregloEnteros[ i ] *= -1;
+        }
     }
 
     /**
@@ -169,7 +254,7 @@ public class SandboxArreglos
      */
     public void organizarEnteros( )
     {
-
+        Arrays.sort( arregloEnteros );
     }
 
     /**
@@ -177,7 +262,7 @@ public class SandboxArreglos
      */
     public void organizarCadenas( )
     {
-
+        Arrays.sort( arregloCadenas );
     }
 
     /**
@@ -187,7 +272,13 @@ public class SandboxArreglos
      */
     public int contarApariciones( int valor )
     {
-        return -1;
+        int conteo = 0;
+        for( int v : arregloEnteros )
+        {
+            if( v == valor )
+                conteo++;
+        }
+        return conteo;
     }
 
     /**
@@ -199,7 +290,13 @@ public class SandboxArreglos
      */
     public int contarApariciones( String cadena )
     {
-        return -1;
+        int conteo = 0;
+        for( String c : arregloCadenas )
+        {
+            if( c.equalsIgnoreCase( cadena ) )
+                conteo++;
+        }
+        return conteo;
     }
 
     /**
@@ -210,7 +307,18 @@ public class SandboxArreglos
      */
     public int[] buscarEntero( int valor )
     {
-        return null;
+        int conteo = contarApariciones( valor );
+        if( conteo == 0 )
+            return new int[]{};
+
+        int[] posiciones = new int[ conteo ];
+        int idx = 0;
+        for( int i = 0; i < arregloEnteros.length; i++ )
+        {
+            if( arregloEnteros[ i ] == valor )
+                posiciones[ idx++ ] = i;
+        }
+        return posiciones;
     }
 
     /**
@@ -220,7 +328,20 @@ public class SandboxArreglos
      */
     public int[] calcularRangoEnteros( )
     {
-        return null;
+        if( arregloEnteros.length == 0 )
+            return new int[]{};
+
+        int minimo = arregloEnteros[ 0 ];
+        int maximo = arregloEnteros[ 0 ];
+        for( int i = 1; i < arregloEnteros.length; i++ )
+        {
+            int v = arregloEnteros[ i ];
+            if( v < minimo )
+                minimo = v;
+            if( v > maximo )
+                maximo = v;
+        }
+        return new int[]{ minimo, maximo };
     }
 
     /**
@@ -230,7 +351,16 @@ public class SandboxArreglos
      */
     public HashMap<Integer, Integer> calcularHistograma( )
     {
-        return null;
+        HashMap<Integer, Integer> histograma = new HashMap<Integer, Integer>( );
+        for( int v : arregloEnteros )
+        {
+            Integer actual = histograma.get( v );
+            if( actual == null )
+                histograma.put( v, 1 );
+            else
+                histograma.put( v, actual + 1 );
+        }
+        return histograma;
     }
 
     /**
@@ -239,7 +369,14 @@ public class SandboxArreglos
      */
     public int contarEnterosRepetidos( )
     {
-        return -1;
+        int repetidos = 0;
+        HashMap<Integer, Integer> histograma = calcularHistograma( );
+        for( Integer cantidad : histograma.values( ) )
+        {
+            if( cantidad > 1 )
+                repetidos++;
+        }
+        return repetidos;
     }
 
     /**
@@ -249,7 +386,16 @@ public class SandboxArreglos
      */
     public boolean compararArregloEnteros( int[] otroArreglo )
     {
-        return false;
+        if( otroArreglo == null )
+            return false;
+        if( arregloEnteros.length != otroArreglo.length )
+            return false;
+        for( int i = 0; i < arregloEnteros.length; i++ )
+        {
+            if( arregloEnteros[ i ] != otroArreglo[ i ] )
+                return false;
+        }
+        return true;
     }
 
     /**
@@ -259,7 +405,26 @@ public class SandboxArreglos
      */
     public boolean mismosEnteros( int[] otroArreglo )
     {
-        return false;
+        if( otroArreglo == null )
+            return false;
+        if( arregloEnteros.length != otroArreglo.length )
+            return false;
+
+        HashMap<Integer, Integer> a = new HashMap<Integer, Integer>( );
+        for( int v : arregloEnteros )
+        {
+            Integer c = a.get( v );
+            a.put( v, c == null ? 1 : c + 1 );
+        }
+
+        HashMap<Integer, Integer> b = new HashMap<Integer, Integer>( );
+        for( int v : otroArreglo )
+        {
+            Integer c = b.get( v );
+            b.put( v, c == null ? 1 : c + 1 );
+        }
+
+        return a.equals( b );
     }
 
     /**
@@ -274,7 +439,13 @@ public class SandboxArreglos
      */
     public void generarEnteros( int cantidad, int minimo, int maximo )
     {
-
+        int[] nuevo = new int[ cantidad ];
+        int rango = maximo - minimo + 1;
+        for( int i = 0; i < cantidad; i++ )
+        {
+            nuevo[ i ] = ( int )( Math.random( ) * rango ) + minimo;
+        }
+        arregloEnteros = nuevo;
     }
 
 }

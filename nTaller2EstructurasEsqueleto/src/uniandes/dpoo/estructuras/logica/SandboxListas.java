@@ -1,6 +1,9 @@
 package uniandes.dpoo.estructuras.logica;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -42,7 +45,7 @@ public class SandboxListas
      */
     public List<Integer> getCopiaEnteros( )
     {
-        return null;
+        return new ArrayList<Integer>( listaEnteros );
     }
 
     /**
@@ -51,7 +54,7 @@ public class SandboxListas
      */
     public List<String> getCopiaCadenas( )
     {
-        return null;
+        return new LinkedList<String>( listaCadenas );
     }
 
     /**
@@ -60,7 +63,13 @@ public class SandboxListas
      */
     public int[] getEnterosComoArreglo( )
     {
-        return null;
+        int[] arreglo = new int[ listaEnteros.size( ) ];
+        int i = 0;
+        for( Integer v : listaEnteros )
+        {
+            arreglo[ i++ ] = v;
+        }
+        return arreglo;
     }
 
     /**
@@ -69,7 +78,7 @@ public class SandboxListas
      */
     public int getCantidadEnteros( )
     {
-        return -1;
+        return listaEnteros.size( );
     }
 
     /**
@@ -78,7 +87,7 @@ public class SandboxListas
      */
     public int getCantidadCadenas( )
     {
-        return -1;
+        return listaCadenas.size( );
     }
 
     /**
@@ -88,7 +97,7 @@ public class SandboxListas
      */
     public void agregarEntero( int entero )
     {
-
+        listaEnteros.add( entero );
     }
 
     /**
@@ -98,7 +107,7 @@ public class SandboxListas
      */
     public void agregarCadena( String cadena )
     {
-
+        listaCadenas.add( cadena );
     }
 
     /**
@@ -107,6 +116,12 @@ public class SandboxListas
      */
     public void eliminarEntero( int valor )
     {
+        for( Iterator<Integer> it = listaEnteros.iterator( ); it.hasNext( ); )
+        {
+            int v = it.next( );
+            if( v == valor )
+                it.remove( );
+        }
     }
 
     /**
@@ -115,7 +130,12 @@ public class SandboxListas
      */
     public void eliminarCadena( String cadena )
     {
-
+        for( Iterator<String> it = listaCadenas.iterator( ); it.hasNext( ); )
+        {
+            String c = it.next( );
+            if( c.equals( cadena ) )
+                it.remove( );
+        }
     }
 
     /**
@@ -127,7 +147,12 @@ public class SandboxListas
      */
     public void insertarEntero( int entero, int posicion )
     {
-
+        int pos = posicion;
+        if( pos < 0 )
+            pos = 0;
+        if( pos > listaEnteros.size( ) )
+            pos = listaEnteros.size( );
+        listaEnteros.add( pos, entero );
     }
 
     /**
@@ -137,7 +162,9 @@ public class SandboxListas
      */
     public void eliminarEnteroPorPosicion( int posicion )
     {
-
+        if( posicion < 0 || posicion >= listaEnteros.size( ) )
+            return;
+        listaEnteros.remove( posicion );
     }
 
     /**
@@ -148,6 +175,11 @@ public class SandboxListas
      */
     public void reiniciarArregloEnteros( double[] valores )
     {
+        listaEnteros.clear( );
+        for( int i = 0; i < valores.length; i++ )
+        {
+            listaEnteros.add( ( int )valores[ i ] );
+        }
     }
 
     /**
@@ -158,7 +190,11 @@ public class SandboxListas
      */
     public void reiniciarArregloCadenas( List<Object> objetos )
     {
-
+        listaCadenas.clear( );
+        for( Object o : objetos )
+        {
+            listaCadenas.add( o.toString( ) );
+        }
     }
 
     /**
@@ -168,6 +204,12 @@ public class SandboxListas
      */
     public void volverPositivos( )
     {
+        for( int i = 0; i < listaEnteros.size( ); i++ )
+        {
+            int v = listaEnteros.get( i );
+            if( v < 0 )
+                listaEnteros.set( i, -v );
+        }
     }
 
     /**
@@ -175,7 +217,7 @@ public class SandboxListas
      */
     public void organizarEnteros( )
     {
-
+        Collections.sort( listaEnteros, Collections.reverseOrder( ) );
     }
 
     /**
@@ -183,7 +225,7 @@ public class SandboxListas
      */
     public void organizarCadenas( )
     {
-
+        Collections.sort( listaCadenas );
     }
 
     /**
@@ -193,7 +235,13 @@ public class SandboxListas
      */
     public int contarApariciones( int valor )
     {
-        return -1;
+        int conteo = 0;
+        for( Integer v : listaEnteros )
+        {
+            if( v == valor )
+                conteo++;
+        }
+        return conteo;
     }
 
     /**
@@ -205,7 +253,13 @@ public class SandboxListas
      */
     public int contarApariciones( String cadena )
     {
-        return -1;
+        int conteo = 0;
+        for( String c : listaCadenas )
+        {
+            if( c.equalsIgnoreCase( cadena ) )
+                conteo++;
+        }
+        return conteo;
     }
 
     /**
@@ -214,7 +268,23 @@ public class SandboxListas
      */
     public int contarEnterosRepetidos( )
     {
-        return -1;
+        HashMap<Integer, Integer> histograma = new HashMap<Integer, Integer>( );
+        for( Integer v : listaEnteros )
+        {
+            Integer actual = histograma.get( v );
+            if( actual == null )
+                histograma.put( v, 1 );
+            else
+                histograma.put( v, actual + 1 );
+        }
+
+        int repetidos = 0;
+        for( Integer cantidad : histograma.values( ) )
+        {
+            if( cantidad > 1 )
+                repetidos++;
+        }
+        return repetidos;
     }
 
     /**
@@ -224,7 +294,16 @@ public class SandboxListas
      */
     public boolean compararArregloEnteros( int[] otroArreglo )
     {
-        return false;
+        if( otroArreglo == null )
+            return false;
+        if( listaEnteros.size( ) != otroArreglo.length )
+            return false;
+        for( int i = 0; i < otroArreglo.length; i++ )
+        {
+            if( listaEnteros.get( i ) != otroArreglo[ i ] )
+                return false;
+        }
+        return true;
     }
 
     /**
@@ -239,7 +318,13 @@ public class SandboxListas
      */
     public void generarEnteros( int cantidad, int minimo, int maximo )
     {
-
+        listaEnteros.clear( );
+        int rango = maximo - minimo + 1;
+        for( int i = 0; i < cantidad; i++ )
+        {
+            int v = ( int )( Math.random( ) * rango ) + minimo;
+            listaEnteros.add( v );
+        }
     }
 
 }

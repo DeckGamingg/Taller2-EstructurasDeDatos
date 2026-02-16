@@ -1,7 +1,11 @@
 package uniandes.dpoo.estructuras.logica;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -41,7 +45,9 @@ public class SandboxMapas
      */
     public List<String> getValoresComoLista( )
     {
-        return null;
+        List<String> valores = new ArrayList<String>( mapaCadenas.values( ) );
+        Collections.sort( valores );
+        return valores;
     }
 
     /**
@@ -50,7 +56,9 @@ public class SandboxMapas
      */
     public List<String> getLlavesComoListaInvertida( )
     {
-        return null;
+        List<String> llaves = new ArrayList<String>( mapaCadenas.keySet( ) );
+        Collections.sort( llaves, Collections.reverseOrder( ) );
+        return llaves;
     }
 
     /**
@@ -61,7 +69,11 @@ public class SandboxMapas
      */
     public String getPrimera( )
     {
-        return null;
+        if( mapaCadenas.isEmpty( ) )
+            return null;
+        List<String> llaves = new ArrayList<String>( mapaCadenas.keySet( ) );
+        Collections.sort( llaves );
+        return llaves.get( 0 );
     }
 
     /**
@@ -72,7 +84,11 @@ public class SandboxMapas
      */
     public String getUltima( )
     {
-        return null;
+        if( mapaCadenas.isEmpty( ) )
+            return null;
+        List<String> valores = new ArrayList<String>( mapaCadenas.values( ) );
+        Collections.sort( valores );
+        return valores.get( valores.size( ) - 1 );
     }
 
     /**
@@ -83,7 +99,12 @@ public class SandboxMapas
      */
     public Collection<String> getLlaves( )
     {
-        return null;
+        Collection<String> llaves = new ArrayList<String>( );
+        for( String k : mapaCadenas.keySet( ) )
+        {
+            llaves.add( k.toUpperCase( ) );
+        }
+        return llaves;
     }
 
     /**
@@ -92,7 +113,7 @@ public class SandboxMapas
      */
     public int getCantidadCadenasDiferentes( )
     {
-        return -1;
+        return new HashSet<String>( mapaCadenas.values( ) ).size( );
     }
 
     /**
@@ -104,7 +125,8 @@ public class SandboxMapas
      */
     public void agregarCadena( String cadena )
     {
-
+        String llave = invertir( cadena );
+        mapaCadenas.put( llave, cadena );
     }
 
     /**
@@ -113,7 +135,7 @@ public class SandboxMapas
      */
     public void eliminarCadenaConLLave( String llave )
     {
-
+        mapaCadenas.remove( llave );
     }
 
     /**
@@ -122,7 +144,15 @@ public class SandboxMapas
      */
     public void eliminarCadenaConValor( String valor )
     {
-
+        for( Iterator<Map.Entry<String, String>> it = mapaCadenas.entrySet( ).iterator( ); it.hasNext( ); )
+        {
+            Map.Entry<String, String> e = it.next( );
+            if( e.getValue( ).equals( valor ) )
+            {
+                it.remove( );
+                break;
+            }
+        }
     }
 
     /**
@@ -133,7 +163,11 @@ public class SandboxMapas
      */
     public void reiniciarMapaCadenas( List<Object> objetos )
     {
-
+        mapaCadenas.clear( );
+        for( Object o : objetos )
+        {
+            agregarCadena( o.toString( ) );
+        }
     }
 
     /**
@@ -141,7 +175,12 @@ public class SandboxMapas
      */
     public void volverMayusculas( )
     {
-
+        Map<String, String> nuevo = new HashMap<String, String>( );
+        for( Map.Entry<String, String> e : mapaCadenas.entrySet( ) )
+        {
+            nuevo.put( e.getKey( ).toUpperCase( ), e.getValue( ) );
+        }
+        mapaCadenas = nuevo;
     }
 
     /**
@@ -151,7 +190,27 @@ public class SandboxMapas
      */
     public boolean compararValores( String[] otroArreglo )
     {
-        return false;
+        if( otroArreglo == null )
+            return false;
+        for( int i = 0; i < otroArreglo.length; i++ )
+        {
+            if( !mapaCadenas.containsValue( otroArreglo[ i ] ) )
+                return false;
+        }
+        return true;
+    }
+
+    private static String invertir( String cadena )
+    {
+        // Evitar usar StringBuilder.reverse para que quede claro el proceso
+        char[] chars = cadena.toCharArray( );
+        for( int i = 0, j = chars.length - 1; i < j; i++, j-- )
+        {
+            char tmp = chars[ i ];
+            chars[ i ] = chars[ j ];
+            chars[ j ] = tmp;
+        }
+        return new String( chars );
     }
 
 }
